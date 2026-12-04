@@ -304,11 +304,11 @@ export default function Storefront() {
                 <button
                   onClick={() => addToCart(product)}
                   disabled={!product.inStock}
-                  className="w-full mt-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed ${
+                  className={`w-full mt-3 px-4 py-2.5 rounded-lg text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed ${
                     product.inStock
                       ? "bg-indigo-600 text-white hover:bg-indigo-700"
                       : "bg-gray-200 text-gray-500"
-                  }"
+                  }`}
                 >
                   {product.inStock ? "Add to Cart" : "Out of Stock"}
                 </button>
@@ -322,47 +322,52 @@ export default function Storefront() {
             <p className="text-gray-500">No products in this category.</p>
           </div>
         )}
-      </main>
 
-      {cartOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-end md:items-center justify-end"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Shopping cart"
-        >
+        {cartOpen && (
           <div
-            className="absolute inset-0 bg-black/30"
-            onClick={() => setCartOpen(false)}
-            aria-hidden="true"
-          />
-          <aside
-            className="w-full md:w-96 bg-white animate-slide-in shadow-xl flex flex-col max-h-screen"
+            className="fixed inset-0 z-50 flex items-end md:items-center justify-end"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Shopping cart"
           >
-            <div className="flex items-center justify-between p-4 border-b border-gray-100">
-              <h2 className="text-lg font-bold text-gray-900">Your Cart ({cartCount})</h2>
-              <button
-                onClick={() => setCartOpen(false)}
-                className="p-1 text-gray-500 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition"
-                aria-label="Close cart"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
-              {cart.length === 0 ? (
-                <div className="text-center py-12">
-                  <p className="text-gray-500">Your cart is empty.</p>
-                </div>
-              ) : (
-                cart.map((item) => (
-                  <div
-                    key={item.product.id}
-                    className="flex gap-3 p-3 bg-gray-50 rounded-lg"
+            <div
+              className="absolute inset-0 bg-black/30"
+              onClick={() => setCartOpen(false)}
+              aria-hidden="true"
+            />
+            <aside
+              className="w-full md:w-96 bg-white animate-slide-in shadow-xl flex flex-col max-h-screen"
+            >
+              <div className="flex items-center justify-between p-4 border-b border-gray-100">
+                <h2 className="text-lg font-bold text-gray-900">Your Cart ({cartCount})</h2>
+                <button
+                  onClick={() => setCartOpen(false)}
+                  className="p-1 text-gray-500 hover:text-gray-900 rounded-lg hover:bg-gray-100 transition"
+                  aria-label="Close cart"
+                >
+                  <svg
+                    className="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
                   >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+                {cart.length === 0 ? (
+                  <div className="text-center py-12">
+                    <p className="text-gray-500">Your cart is empty.</p>
+                  </div>
+                ) : (
+                  cart.map((item) => (
+                    <div
+                      key={item.product.id}
+                      className="flex gap-3 p-3 bg-gray-50 rounded-lg"
+                    >
                     <img
                       src={item.product.image}
                       alt={item.product.name}
@@ -400,39 +405,40 @@ export default function Storefront() {
                       </div>
                     </div>
                   </div>
-                ))
+                  ))
+                )}
+
+                {cart.length > 0 && (
+                  <div className="p-4 border-t border-gray-100 bg-gray-50 rounded-b-xl space-y-3">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-600">Subtotal</span>
+                      <span className="font-medium text-gray-900">${cartTotal}</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">Shipping</span>
+                    <span className="font-medium text-gray-900">
+                      {cartTotal >= 100 ? "Free" : "$9.99"}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-lg font-bold pt-2 border-t border-gray-200">
+                    <span>Total</span>
+                    <span>
+                      ${cartTotal >= 100 ? cartTotal : cartTotal + 9.99}
+                    </span>
+                  </div>
+                  <button className="w-full px-4 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition">
+                    Proceed to Checkout
+                  </button>
+                  <p className="text-center text-xs text-gray-500">
+                    Secure checkout powered by Stripe
+                  </p>
+                </div>
               )}
             </div>
-
-            {cart.length > 0 && (
-              <div className="p-4 border-t border-gray-100 bg-gray-50 rounded-b-xl space-y-3">
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Subtotal</span>
-                  <span className="font-medium text-gray-900">${cartTotal}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Shipping</span>
-                  <span className="font-medium text-gray-900">
-                    {cartTotal >= 100 ? "Free" : "$9.99"}
-                  </span>
-                </div>
-                <div className="flex justify-between text-lg font-bold pt-2 border-t border-gray-200">
-                  <span>Total</span>
-                  <span>
-                    ${cartTotal >= 100 ? cartTotal : cartTotal + 9.99}
-                  </span>
-                </div>
-                <button className="w-full px-4 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition">
-                  Proceed to Checkout
-                </button>
-                <p className="text-center text-xs text-gray-500">
-                  Secure checkout powered by Stripe
-                </p>
-              </div>
-            )}
           </aside>
         </div>
       )}
+      </main>
 
       {addedToast && (
         <div
