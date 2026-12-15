@@ -351,7 +351,7 @@ function HomeInner() {
               className="w-full px-4 py-3.5 rounded-xl border-2 border-orange-500 bg-white text-base outline-none focus:ring-4 focus:ring-orange-100 pr-28"
             />
             {query && (
-              <button type="button" onClick={() => setQuery('')} className="absolute right-[5.5rem] top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 px-2" aria-label="Clear search">✕</button>
+              <button type="button" onClick={() => setQuery('')} className="absolute right-[6rem] top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 px-2" aria-label="Clear search">✕</button>
             )}
             <button type="submit" className="absolute right-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-orange-500 text-white text-sm font-semibold rounded-lg hover:bg-orange-600 transition">
               🔍 {tab === 'live' ? 'Search live' : 'Search'}
