@@ -25,6 +25,18 @@ Konga, Temu, Shein, eBay, AliExpress and Amazon were all removed after live test
 - Links: direct product page URLs (e.g. `slot.ng/products/pre-owned-apple-iphone-13-pro-128gb`).
 - Note: retailer-vetted devices; check battery health and warranty terms on Slot before payment.
 
+### 3CHUB (NG)
+- Affiliate program: **none found** — 3CHUB is a Lagos gadget store (Shopify). No public affiliate programme.
+- Data use: outbound links to retailer product pages. Prices are NGN; condition is **new** unless otherwise stated.
+- Links: direct product page URLs (e.g. `www.3chub.com/products/iphone-15-pro-max`).
+- Note: own-vetted gadgets; confirm delivery terms and warranty on the 3CHUB site before payment.
+
+### PayPorte (NG)
+- Affiliate program: **none found** — PayPorte is a Nigerian general retailer (Shopify). No public affiliate programme.
+- Data use: outbound links to retailer product pages. Prices are NGN; condition is **new** unless otherwise stated.
+- Links: direct product page URLs (e.g. `www.payporte.com/products/sequin-ruched-hand-chain-bag`).
+- Note: fashion + home goods; inspect product details and sizing on the PayPorte site before payment.
+
 ## Compliance
 - Outbound merchant links use `rel="noopener noreferrer sponsored nofollow"`.
 - Affiliate disclosure visible on the page: *links currently go straight to the merchant (no tracking added yet); if affiliate enrolment is approved later, links will carry tracking and we may earn a commission — disclosed here.*

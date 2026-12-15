@@ -1,27 +1,29 @@
 /**
  * DealScout platform registry.
  *
- * Nigeria-first comparison: Jumia, Jiji (P2P used marketplace) and Slot.
+ * Five Nigerian stores. Two independent axes:
+ *  - CATALOGUE: real harvested listings linked from the store's own
+ *    product pages (every store here carries harvested offers).
+ *  - LIVE SEARCH: server-side extraction from the store's search page
+ *    (lib/extract.ts). Stores whose search is client-rendered/bot-walled
+ *    degrade to an honest "open search on the store" link.
  * All links go to the store's own product pages — DealScout never
  * processes payment.
  *
- * Live-search reachability (verified against lib/extract.ts):
- *  - Jumia: server-rendered results the live extractor can read.
- *  - Jiji, Slot: catalogue links are real and curated from live product
- *    pages, but their search pages are client-rendered / bot-walled, so
- *    live search degrades to an honest "open search on the store" link
- *    instead of fake offers.
- * Konga, Temu, Shein, eBay, AliExpress and Amazon were all removed
- * after live testing: Konga/Temu/Shein/eBay served JS shells, captcha
- * walls or 403s; AliExpress 301s wholesale search to a bot wall; and
- * Amazon served a 404 to the fetcher (its card parser now sits unused
- * in extract.ts — re-enable only after a live re-test).
+ * Reachability (verified by direct fetch, 2026-12-15):
+ *  - Jumia, 3CHUB (Shopify), PayPorte (Shopify): catalogue + live both
+ *    readable server-side (NGN prices in HTML).
+ *  - Jiji: catalogue harvested; `?query=` search returns SSR cards.
+ *  - Slot: catalogue harvested from homepage product links; shop
+ *    search is JS-only, so live search is link-fallback only.
+ * Removed after live testing: Konga, Temu, Shein, eBay, AliExpress,
+ * Amazon, Kilimall NG, PhonePlace (JS shells/captcha/403/timeout, or
+ * non-NGN pricing). 3CHUB + PayPorte were added to replace the two
+ * dead global stores (AliExpress/Amazon).
  *
- * Affiliate: e-commerce stores already run their own affiliate
- * programmes, so a layered affiliation is unlikely to work. The door
- * is kept open: `affiliateBaseUrls` can be set per platform once a
- * programme is approved, at which point `buildLink` will append
- * tracking parameters. Until then links go straight to the merchant.
+ * Affiliate: each store runs its own programme; the door is kept open
+ * via `affiliateBaseUrl`, appended by `buildLink` once approved.
+ * Until then links go straight to the merchant.
  */
 
 export type PlatformRegion = 'NG' | 'US' | 'GLOBAL';
@@ -79,6 +81,30 @@ export const PLATFORMS: Platform[] = [
     region: 'NG',
     supportsUsed: false,
     note: 'Nigerian consumer-electronics chain; own-vetted devices.',
+  },
+  {
+    id: '3chub',
+    name: '3CHUB',
+    logo: '3CHUB',
+    color: '#7C2D12',
+    bgColor: '#FDF1E8',
+    searchUrl: 'https://www.3chub.com/search?q=',
+    baseUrl: 'https://www.3chub.com',
+    region: 'NG',
+    supportsUsed: false,
+    note: 'Lagos gadget store (Shopify); phones, laptops, audio.',
+  },
+  {
+    id: 'payporte',
+    name: 'PayPorte',
+    logo: 'PayPorte',
+    color: '#134E4A',
+    bgColor: '#E6F4F1',
+    searchUrl: 'https://www.payporte.com/search?q=',
+    baseUrl: 'https://www.payporte.com',
+    region: 'NG',
+    supportsUsed: false,
+    note: 'Nigerian general retailer (Shopify); fashion + home.',
   },
 ];
 

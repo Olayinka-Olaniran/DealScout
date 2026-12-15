@@ -163,7 +163,7 @@ export function SellPage() {
 
             <div>
               <label className="block text-xs font-semibold text-gray-700 mb-1">Store name *</label>
-              <input type="text" required value={storeName} onChange={(e) => setStoreName(e.target.value)} placeholder="e.g. Jumia, Jiji or Slot" className="w-full px-3 py-2.5 rounded-lg border border-gray-300 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100" />
+              <input type="text" required value={storeName} onChange={(e) => setStoreName(e.target.value)} placeholder="e.g. Jumia, Jiji, Slot, 3CHUB or PayPorte" className="w-full px-3 py-2.5 rounded-lg border border-gray-300 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100" />
             </div>
 
             <div>

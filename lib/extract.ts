@@ -61,6 +61,9 @@ function decodeEntities(s: string): string {
 // Slot's shop search is client-rendered (?keyword= is handled in JS), so
 // live extraction cannot read it — the /shop URL is still the right place
 // to send humans from the "search directly" link.
+// 3CHUB + PayPorte are Shopify stores: their /search?q= pages are fully
+// server-rendered with /products/<handle> cards, so the generic anchor
+// walk reads them (titles in anchor text / img alt, NGN in the card window).
 function liveSearchUrl(platformId: string, q: string): string {
   const enc = encodeURIComponent(q);
   if (platformId === 'jiji') return `https://jiji.ng/?query=${enc}`;
@@ -131,6 +134,8 @@ const LINK_HINTS: Record<string, string[]> = {
   jumia: ['.html'],
   jiji: ['.html'],
   slot: ['/products/'],
+  '3chub': ['/products/'],
+  payporte: ['/products/'],
 };
 
 function extractFromHtml(html: string, platformId: string): LiveOffer[] {

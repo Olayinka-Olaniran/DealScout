@@ -337,7 +337,7 @@ function HomeInner() {
           Compare prices before you buy
         </h1>
         <p className="text-center text-gray-500 mt-2 max-w-xl mx-auto text-sm sm:text-base">
-          Same product, different prices — and different condition. We link directly to live listings on <strong className="text-gray-700">Jumia</strong>, <strong className="text-gray-700">Jiji</strong> and <strong className="text-gray-700">Slot</strong> so you can compare price, new vs used, and review quality before you pay.
+          Same product, different prices — and different condition. We link directly to live listings on <strong className="text-gray-700">Jumia</strong>, <strong className="text-gray-700">Jiji</strong> and <strong className="text-gray-700">Slot</strong>, <strong className="text-gray-700">3CHUB</strong> and <strong className="text-gray-700">PayPorte</strong> so you can compare price, new vs used, and review quality before you pay.
         </p>
 
         <form onSubmit={onSearchSubmit} className="mt-6 max-w-2xl mx-auto">
@@ -718,7 +718,7 @@ function HomeInner() {
           <h3 className="font-bold text-gray-900">How DealScout works</h3>
           <ul className="mt-2 text-sm text-gray-600 space-y-1.5 list-disc pl-5">
             <li><strong>Catalogue</strong> — curated live listings linked straight to the store page, with the <strong>price gap</strong>, <strong>condition</strong> (new vs used/pre-owned/refurbished) and <strong>review quality</strong> per offer. Tap a card for the full comparison.</li>
-            <li><strong>Live search</strong> — type any product and we fetch fresh listings from Jumia, Jiji and Slot, ranking them by value. Stores that block automated fetching get a one-tap link to their own search.</li>
+            <li><strong>Live search</strong> — type any product and we fetch fresh listings from Jumia, Jiji, 3CHUB and PayPorte (Slot search is opened on the store if blocked), ranking them by value. Stores that block automated fetching get a one-tap link to their own search.</li>
             <li><strong>Buy Now</strong> links open the product on the store's own website — payment, delivery and returns are handled by that store. Links currently go straight to the merchant (no tracking added yet); if affiliate enrolment is approved later it will be disclosed here.</li>
             <li><strong>Track</strong> a price or save to cart to watch deals — with an account your cart and tracked prices follow you across devices.</li>
           </ul>

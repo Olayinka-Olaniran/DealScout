@@ -3,8 +3,8 @@ import React from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DealScout — Jumia, Jiji & Slot Price Comparison",
-  description: "Compare prices, condition (new vs used/pre-owned) and review quality across Jumia, Jiji and Slot. Direct links to live listings.",
+  title: "DealScout — Jumia, Jiji, Slot, 3CHUB & PayPorte Price Comparison",
+  description: "Compare prices, condition (new vs used/pre-owned) and review quality across Jumia, Jiji, Slot, 3CHUB and PayPorte. Direct links to live listings.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
