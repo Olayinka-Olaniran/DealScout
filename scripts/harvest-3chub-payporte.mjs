@@ -41,9 +41,9 @@ async function fetchPage(url) {
 async function fetchAll(base) {
   const all = [];
   for (let page = 1; page <= 12; page++) {
-    const batch = await fetchPage(`${base}/products.json?limit=250&page=${page}`);
+    const batch = await fetchPage(`${base}/products.json?limit=100&page=${page}`);
     all.push(...batch);
-    if (batch.length < 250) break;
+    if (batch.length < 100) break;
     await sleep(1500);
   }
   return all;
