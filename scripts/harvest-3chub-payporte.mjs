@@ -24,27 +24,38 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchPage(url) {
-  for (let attempt = 0; attempt < 4; attempt++) {
+async function fetchPage(url, attempts = 5) {
+  for (let attempt = 0; attempt < attempts; attempt++) {
     const res = await fetch(url, {
       headers: { 'User-Agent': UA, Accept: 'application/json' },
     });
     if (res.ok) return (await res.json()).products || [];
     if (res.status !== 429 && res.status < 500) throw new Error(`${url} HTTP ${res.status}`);
-    const wait = 8000 * (attempt + 1);
-    console.warn(`  ${url} -> HTTP ${res.status}, retrying in ${wait}ms (attempt ${attempt + 1}/4)`);
+    const wait = 15000 * (attempt + 1);
+    console.warn(`  ${url} -> HTTP ${res.status}, retrying in ${wait}ms (attempt ${attempt + 1}/${attempts})`);
     await sleep(wait);
   }
   throw new Error(`${url} still failing after retries`);
 }
 
+// Shopify exposes a default bare products.json feed that returns the
+// catalogue in a single response. That's gentler than paginating with
+// ?limit=&page=, which kept tripping the store edge's rate limiter (HTTP 429)
+// under repeated probes. Fall back to paginated fetch only if the bare
+// feed comes back empty/short.
 async function fetchAll(base) {
-  const all = [];
-  for (let page = 1; page <= 12; page++) {
-    const batch = await fetchPage(`${base}/products.json?limit=100&page=${page}`);
+  const bare = await fetchPage(`${base}/products.json`);
+  if (bare.length >= 30) {
+    console.log(`  ${base}: bare /products.json returned ${bare.length} items`);
+    return bare;
+  }
+  console.warn(`  ${base}: bare feed returned ${bare.length} items; falling back to pagination`);
+  const all = [...bare];
+  for (let page = 1; page <= 25; page++) {
+    const batch = await fetchPage(`${base}/products.json?limit=50&page=${page}`);
     all.push(...batch);
-    if (batch.length < 100) break;
-    await sleep(1500);
+    if (batch.length < 50) break;
+    await sleep(6000);
   }
   return all;
 }
