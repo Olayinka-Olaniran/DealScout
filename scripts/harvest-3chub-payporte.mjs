@@ -24,14 +24,14 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchPage(url, attempts = 5) {
+async function fetchPage(url, attempts = 3) {
   for (let attempt = 0; attempt < attempts; attempt++) {
     const res = await fetch(url, {
       headers: { 'User-Agent': UA, Accept: 'application/json' },
     });
     if (res.ok) return (await res.json()).products || [];
     if (res.status !== 429 && res.status < 500) throw new Error(`${url} HTTP ${res.status}`);
-    const wait = 15000 * (attempt + 1);
+    const wait = 20000 * (attempt + 1);
     console.warn(`  ${url} -> HTTP ${res.status}, retrying in ${wait}ms (attempt ${attempt + 1}/${attempts})`);
     await sleep(wait);
   }
@@ -55,7 +55,7 @@ async function fetchAll(base) {
     const batch = await fetchPage(`${base}/products.json?limit=50&page=${page}`);
     all.push(...batch);
     if (batch.length < 50) break;
-    await sleep(6000);
+    await sleep(12000);
   }
   return all;
 }
@@ -169,6 +169,7 @@ for (const store of STORES) {
     if (prod) harvested.push(prod); else skipped += 1;
   }
   console.log(`${store.name}: fetched ${raw.length} catalogue items, usable ${raw.length - skipped}, skipped ${skipped} (no price / unavailable / unclassified)`);
+  await sleep(20000);
 }
 
 const byCat = {};
