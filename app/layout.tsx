@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import "./globals.css";
+import { GlobalDrawers } from "@/components/GlobalDrawers";
 
 export const metadata: Metadata = {
   title: "DealScout — Jumia, Jiji, Slot, 3CHUB & PayPorte Price Comparison",
@@ -12,6 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="min-h-screen bg-gray-50 antialiased text-gray-900">
         {children}
+        <GlobalDrawers />
       </body>
     </html>
   );

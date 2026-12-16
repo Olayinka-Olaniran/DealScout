@@ -89,9 +89,7 @@ function HomeInner() {
   const [userLoaded, setUserLoaded] = React.useState(false);
 
   const [cartItems, setCartItems] = React.useState<CartItemClient[]>([]);
-  const [showCart, setShowCart] = React.useState(false);
   const [savedAlerts, setSavedAlerts] = React.useState<AlertEntry[]>([]);
-  const [showAlerts, setShowAlerts] = React.useState(false);
   const [toast, setToast] = React.useState<string | null>(null);
 
   const [liveReport, setLiveReport] = React.useState<LiveReport | null>(null);
@@ -150,15 +148,13 @@ function HomeInner() {
     void loadCart();
 
     const onCartChanged = () => { void loadCart(); };
-    const onOpenCart = () => setShowCart(true);
-    const onOpenAlerts = () => { setShowAlerts(true); void loadAlerts(user); };
+    // Tracked-prices count also refresh on badge changes for SiteHeader.
+    const onAlertsChanged = () => { void loadAlerts(user); };
     window.addEventListener('ds:cart-changed', onCartChanged);
-    window.addEventListener('ds:open-cart', onOpenCart);
-    window.addEventListener('ds:open-alerts', onOpenAlerts);
+    window.addEventListener('ds:alerts-changed', onAlertsChanged);
     return () => {
       window.removeEventListener('ds:cart-changed', onCartChanged);
-      window.removeEventListener('ds:open-cart', onOpenCart);
-      window.removeEventListener('ds:open-alerts', onOpenAlerts);
+      window.removeEventListener('ds:alerts-changed', onAlertsChanged);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -328,8 +324,6 @@ function HomeInner() {
         user={userLoaded ? user : undefined}
         cartCount={cartItems.length}
         alertsCount={savedAlerts.length}
-        onCartClick={() => setShowCart(true)}
-        onAlertsClick={() => { setShowAlerts(true); void loadAlerts(user); }}
       />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -744,84 +738,6 @@ function HomeInner() {
           </span>
         </div>
       </footer>
-
-      {/* ---- Cart drawer ---- */}
-      {showCart && (
-        <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-label="DealScout cart">
-          <div className="absolute inset-0 bg-black/30" onClick={() => setShowCart(false)} aria-hidden="true" />
-          <aside className="relative w-full max-w-sm bg-white shadow-xl animate-slide-in flex flex-col max-h-screen">
-            <div className="flex items-center justify-between p-4 border-b border-gray-100">
-              <h2 className="text-lg font-bold">My Cart</h2>
-              <button type="button" onClick={() => setShowCart(false)} className="p-1 text-gray-500 hover:text-gray-900" aria-label="Close">✕</button>
-            </div>
-            <div className="flex-1 overflow-y-auto p-4 space-y-3">
-              {cartItems.length === 0 ? (
-                <p className="text-center text-gray-500 py-10 text-sm">
-                  Your cart is empty. Tap "+ Cart" on any deal to save it here — payment still happens on the store's own site.
-                </p>
-              ) : cartItems.map((i) => (
-                <div key={i.id} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                  <p className="font-medium text-sm line-clamp-2">{i.title || i.productName}</p>
-                  <p className="text-xs text-gray-500 mt-1">{i.platformName} · {i.condition} · Qty {i.quantity}</p>
-                  <p className="text-sm font-bold text-green-700 mt-1">{formatPrice(i.price * i.quantity)}</p>
-                  <div className="flex gap-2 mt-2">
-                    <a href={i.productUrl} target="_blank" rel="noopener noreferrer sponsored nofollow" className="px-3 py-1.5 rounded-lg bg-green-600 text-white text-xs font-semibold hover:bg-green-700 transition">Buy on {i.platformName}</a>
-                    <button type="button" onClick={() => void removeCartItem(i.id)} className="text-red-500 text-xs font-medium hover:text-red-700 px-2">Remove</button>
-                  </div>
-                </div>
-              ))}
-            </div>
-            {cartItems.length > 0 && (
-              <div className="p-4 border-t border-gray-100">
-                <p className="flex justify-between text-sm font-bold"><span>Total (before store fees/shipping)</span><span>{formatPrice(cartTotal)}</span></p>
-                <p className="text-[11px] text-gray-400 mt-1">DealScout never takes payment — each item is bought on its own store's site.</p>
-                <Link href="/account" onClick={() => setShowCart(false)} className="block text-center text-xs font-semibold text-orange-600 hover:underline mt-2">Manage in My account →</Link>
-              </div>
-            )}
-            {cartItems.length === 0 && (
-              <div className="p-4 border-t border-gray-100">
-                <Link href="/account" onClick={() => setShowCart(false)} className="block text-center text-xs font-semibold text-orange-600 hover:underline">Open My account</Link>
-              </div>
-            )}
-          </aside>
-        </div>
-      )}
-
-      {/* ---- Alerts drawer ---- */}
-      {showAlerts && (
-        <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-label="Tracked prices">
-          <div className="absolute inset-0 bg-black/30" onClick={() => setShowAlerts(false)} aria-hidden="true" />
-          <aside className="relative w-full max-w-sm bg-white shadow-xl animate-slide-in flex flex-col max-h-screen">
-            <div className="flex items-center justify-between p-4 border-b border-gray-100">
-              <h2 className="text-lg font-bold">Tracked prices</h2>
-              <button type="button" onClick={() => setShowAlerts(false)} className="p-1 text-gray-500 hover:text-gray-900" aria-label="Close">✕</button>
-            </div>
-            <div className="flex-1 overflow-y-auto p-4 space-y-3">
-              {savedAlerts.length === 0 ? (
-                <p className="text-center text-gray-500 py-10 text-sm">
-                  No tracked prices yet. Tap "🔔 Track" on any deal to watch it here.
-                </p>
-              ) : savedAlerts.map((a) => (
-                <div key={a.id} className="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                  <p className="font-medium text-sm line-clamp-2">{a.productName}</p>
-                  <p className="text-xs text-gray-500 mt-1">Watching from {formatPrice(a.currentBest)}{a.platformName ? ` on ${a.platformName}` : ''} · {a.email}</p>
-                  <div className="flex gap-3 mt-2 items-center">
-                    {a.productId && !a.productId.startsWith('live:') && !a.productId.includes('://') && (
-                      <Link href={`/product/${a.productId}`} onClick={() => setShowAlerts(false)} className="text-xs font-semibold text-orange-600 hover:underline">View comparison</Link>
-                    )}
-                    <button type="button" onClick={() => removeAlert(a)} className="text-red-500 text-xs font-medium hover:text-red-700">
-                      Remove tracking
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="p-4 border-t border-gray-100">
-              <Link href="/account" onClick={() => setShowAlerts(false)} className="block text-center text-xs font-semibold text-orange-600 hover:underline">Manage in My account →</Link>
-            </div>
-          </aside>
-        </div>
-      )}
 
       {toast && (
         <div className="fixed bottom-6 right-6 z-[60] bg-gray-900 text-white px-4 py-3 rounded-lg shadow-lg max-w-sm animate-fade-in" role="alert">

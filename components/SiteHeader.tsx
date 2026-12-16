@@ -61,7 +61,11 @@ export default function SiteHeader({ cartCount, alertsCount, user, onCartClick, 
     if (alertsCount === undefined) void loadAlertsCount();
     const onChanged = () => { void loadCartCount(); void loadAlertsCount(); };
     window.addEventListener('ds:cart-changed', onChanged);
-    return () => window.removeEventListener('ds:cart-changed', onChanged);
+    window.addEventListener('ds:alerts-changed', onChanged);
+    return () => {
+      window.removeEventListener('ds:cart-changed', onChanged);
+      window.removeEventListener('ds:alerts-changed', onChanged);
+    };
   }, [cartCount, alertsCount, loadCartCount, loadAlertsCount]);
 
   const effectiveUser = user !== undefined ? user : selfUser;

@@ -404,7 +404,7 @@ export async function postAddToCart(item: Record<string, unknown>): Promise<Cart
   try {
     const res = await fetch('/api/cart', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-cart-id': getGuestCartId(), credentials: 'same-origin' },
+      headers: { 'Content-Type': 'application/json', 'x-cart-id': getGuestCartId() }, credentials: 'same-origin',
       body: JSON.stringify({ item }),
     });
     if (!res.ok) return null;

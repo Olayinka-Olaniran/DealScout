@@ -67,7 +67,6 @@ export function LoginPage() {
           <p className="text-sm text-gray-500 mt-5 text-center">
             No account yet? <Link href="/signup" className="text-orange-600 font-semibold hover:underline">Create one</Link>
           </p>
-          <p className="text-[11px] text-gray-400 mt-3 text-center">Admins: sign in with the admin account to reach the admin console.</p>
         </div>
       </main>
     </div>
